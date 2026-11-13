@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor Cliente as Cliente Comprador
+    actor Empleado as Empleado / Cajero
+    participant AppPOS as App Móvil POS
+    participant Backend as Backend SaaS
+    participant EEDE as Ligo Connect (EEDE SBS)
+    actor Dueno as Dueño del Puesto
+
+    Note over Cliente,Dueno: Modelo Propuesto: Generación Dinámica y Verificación Criptográfica
+    Cliente->>Empleado: Solicita pagar compra (ej. S/ 15.00)
+    Empleado->>AppPOS: Digita monto S/ 15.00 y pulsa Cobrar
+    AppPOS->>Backend: Solicita QR dinámico (monto + ID_vendedor)
+    Backend->>EEDE: API Call: Generar QR dinámico interoperable
+    EEDE-->>Backend: Devuelve QR codificado + transaction_id
+    Backend-->>AppPOS: Renderiza QR dinámico en pantalla
+    Cliente->>EEDE: Escanea QR y transfiere fondos vía Yape/Plin
+    Note over EEDE: Fondos acreditados en cuenta CCI del Dueño
+    EEDE->>Backend: Webhook HTTP POST (Firma HMAC, PAID, transaction_id)
+    Backend->>Backend: Valida firma criptográfica y registra venta
+    Backend-->>AppPOS: Notificación Push / WebSocket: Pago Confirmado
+    Backend-->>Dueno: Notificación silenciosa de abono
+    AppPOS-->>Empleado: Pantalla Verde de Éxito (Mercadería entregada)

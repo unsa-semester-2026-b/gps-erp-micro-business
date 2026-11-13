@@ -1,0 +1,6 @@
+.direnv
+.vim/
+.nvim.lua
+report.pdf
+scratch*
+output.pdf

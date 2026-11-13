@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "skills": {
+    "epis-unsa-report-writer": {
+      "source": "alvaro9rqc/epis-unsa-report-writer",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "694943cb0c892aa6506fb9ac3a846252e5e11fbef7b65ec0f876191924193d82"
+    }
+  }
+}
