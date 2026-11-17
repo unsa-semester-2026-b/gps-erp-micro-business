@@ -1,0 +1,44 @@
+name: Historia de Usuario (BDD)
+description: Especificación de requerimiento funcional con criterios de aceptación Gherkin y trazabilidad EDT.
+title: "[FEAT] "
+labels: ["enhancement", "bdd"]
+body:
+  - type: input
+    id: edt_code
+    attributes:
+      label: Código EDT / WBS
+      placeholder: "Ej. 1.3.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: fase
+    attributes:
+      label: Fase del Proyecto
+      options:
+        - Fase 1: BDD y Arquitectura
+        - Fase 2: Dominio y Casos de Uso
+        - Fase 3: Integración EEDE Ligo
+        - Fase 4: Mobile POS y Offline
+        - Fase 5: QA y Despliegue
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Historia de Usuario
+      value: |
+        **Como** [Rol: Titular / Operador]
+        **Quiero** [funcionalidad]
+        **Para** [valor de negocio]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de Aceptación (Gherkin)
+      value: |
+        - Dado ...
+        - Cuando ...
+        - Entonces ...
+    validations:
+      required: true

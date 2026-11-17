@@ -1,0 +1,26 @@
+name: Tarea Técnica
+description: Tarea técnica de arquitectura, backend, móvil, seguridad o QA.
+title: "[TECH] "
+labels: ["technical-task"]
+body:
+  - type: input
+    id: edt_code
+    attributes:
+      label: Código EDT / Issue Padre
+      placeholder: "Ej. 1.3.1 / #7"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance Técnico y Entregable
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done (DoD)
+      value: |
+        - [ ] Cumple reglas de Arquitectura Hexagonal (`arch_test` / `flutter analyze`)
+        - [ ] Pruebas unitarias / integración / E2E pasando
+        - [ ] Trazabilidad actualizada en tablero Project #2
