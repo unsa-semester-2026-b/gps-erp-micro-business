@@ -1,0 +1,28 @@
+appId: pe.edu.unsa.gps.microerp_pos
+---
+- launchApp:
+    clearState: true
+- tapOn: "Entrar como Operador (cajero1)"
+- tapOn: "(?s).*Stock.*"
+- assertVisible: "Productos.*"
+- swipe:
+    direction: UP
+- tapOn: "Nuevo"
+- tapOn: "SKU"
+- inputText: "QUI-01"
+- tapOn: "Nombre"
+- inputText: "Quinua Organica 1kg"
+- hideKeyboard
+- tapOn: "Guardar"
+- assertVisible: "(?s).*Quinua Organica 1kg.*"
+- tapOn: "(?s).*Cobrar.*"
+- tapOn: "(?s).*Arroz Extra 1kg.*"
+- tapOn: "Fiado"
+- assertVisible: "Seleccionar Cliente (Línea de Crédito)"
+- tapOn: "(?s).*Sra\\. Carmen Flores.*"
+- assertVisible: "(?s).*Venta al fiado registrada.*"
+- tapOn: "(?s).*Fiados.*"
+- assertVisible: "(?s).*Sra\\. Carmen Flores.*"
+- tapOn: "Abonar"
+- tapOn: "Confirmar Abono"
+- assertVisible: "(?s).*Abono registrado.*"

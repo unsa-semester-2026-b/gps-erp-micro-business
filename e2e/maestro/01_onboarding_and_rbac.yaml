@@ -1,0 +1,21 @@
+appId: pe.edu.unsa.gps.microerp_pos
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Micro-ERP FinTech POS"
+- tapOn: "Onboarding KYC"
+- assertVisible: "(?s).*Registro Titular & Cuenta EEDE Ligo \\(SBS\\).*"
+- scrollUntilVisible:
+    element: "Crear Cuenta EEDE & Comenzar"
+    direction: DOWN
+- tapOn: "Crear Cuenta EEDE & Comenzar"
+- assertVisible: "(?s).*TITULAR.*"
+- assertVisible: "(?s).*Cuenta EEDE creada.*"
+- tapOn: "Cerrar sesión"
+- assertVisible: "(?s).*Acceso al Puesto.*"
+- tapOn: "Entrar como Operador (cajero1)"
+- assertVisible: "(?s).*OPERADOR.*"
+- assertVisible: "Cobrar con QR Dinámico"
+- assertNotVisible: "(?s).*Dueño.*"
+- assertNotVisible: "Retirar Fondos (PayOut 24/7)"
+- takeScreenshot: "e2e/screenshots/01_clerk_rbac_pos"

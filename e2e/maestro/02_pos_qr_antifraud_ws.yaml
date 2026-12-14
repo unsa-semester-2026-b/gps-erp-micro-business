@@ -1,0 +1,23 @@
+appId: pe.edu.unsa.gps.microerp_pos
+---
+- launchApp:
+    clearState: true
+- tapOn: "Entrar como Operador (cajero1)"
+- assertVisible: "MONTO A COBRAR"
+- tapOn: "1"
+- tapOn: "6"
+- tapOn: "0"
+- assertVisible: "(?s).*S/ 160\\.00.*"
+- tapOn: "Cobrar con QR Dinámico"
+- assertVisible: "(?s).*Escanea con Yape / Plin.*"
+- takeScreenshot: "e2e/screenshots/02_dynamic_qr"
+- scrollUntilVisible:
+    element: "Simular Yapazo (Firma Falsa)"
+    direction: DOWN
+- tapOn: "Simular Yapazo (Firma Falsa)"
+- assertVisible: "(?s).*BLOQUEADO ANTI-YAPAZO.*"
+- tapOn: "Simular Pago Yape (HMAC Válido)"
+- assertVisible: "(?s).*¡PAGO CONFIRMADO!.*"
+- takeScreenshot: "e2e/screenshots/03_green_confirmation"
+- tapOn: "Nueva Venta"
+- assertVisible: "MONTO A COBRAR"

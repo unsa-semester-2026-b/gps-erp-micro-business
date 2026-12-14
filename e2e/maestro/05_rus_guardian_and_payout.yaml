@@ -1,0 +1,13 @@
+appId: pe.edu.unsa.gps.microerp_pos
+---
+- launchApp:
+    clearState: true
+- tapOn: "Entrar como Titular (titular)"
+- tapOn: "(?s).*Dueño.*"
+- assertVisible: "CUENTA SEGREGADA EEDE LIGO (LEY N° 29985)"
+- assertVisible: "(?s).*Guardián Tributario Nuevo RUS \\(Cat\\. 1\\).*"
+- assertVisible: "(?s).*ATENCIÓN:.*"
+- takeScreenshot: "e2e/screenshots/04_owner_rus_alert"
+- tapOn: "Retirar Fondos (PayOut 24/7)"
+- tapOn: "Autorizar Retiro"
+- assertVisible: "(?s).*Retiro PayOut exitoso.*"

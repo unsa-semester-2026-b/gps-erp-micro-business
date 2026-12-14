@@ -1,0 +1,22 @@
+appId: pe.edu.unsa.gps.microerp_pos
+---
+- launchApp:
+    clearState: true
+- tapOn: "Entrar como Operador (cajero1)"
+- tapOn: "Simular Offline"
+- assertVisible: "Sin conexión · Cola offline: 0"
+- tapOn: "2"
+- tapOn: "5"
+- tapOn: "Efectivo"
+- assertVisible: "Sin conexión · Cola offline: 1"
+- tapOn: "Conectar red"
+- assertVisible: "(?s).*Sincronización completada.*"
+- tapOn: "(?s).*Caja.*"
+- assertVisible: "(?s).*Turno Activo.*"
+- tapOn: "Cerrar Turno (Arqueo Ciego)"
+- tapOn: "Confirmar Cierre"
+- assertVisible: "(?s).*Arqueo Ciego Registrado.*"
+- assertVisible: "(?s).*monto esperado oculto por RBAC.*"
+- tapOn: "Abrir Turno de Caja"
+- tapOn: "Abrir Turno"
+- assertVisible: "(?s).*Turno Activo.*"
