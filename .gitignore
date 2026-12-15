@@ -5,6 +5,7 @@ our-project/
 .alvaro/
 .agents/
 skills-lock.json
+/*.png
 
 # OS & Editors
 .DS_Store

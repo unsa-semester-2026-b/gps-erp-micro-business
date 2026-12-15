@@ -133,25 +133,106 @@ Los comerciantes suscritos al Nuevo RUS se encuentran sujetos a límites estrict
 
 El micro-ERP incorpora un módulo analítico en segundo plano que acumula el volumen transaccionado en el mes calendario. Al alcanzar el 80% del límite de la categoría impositiva declarada por el usuario, el sistema genera alertas informativas directas al perfil del titular, recomendándole la consulta con un asesor contable antes de que la autoridad tributaria proceda con una recategorización forzosa al Régimen Especial de Renta (RER) o al Régimen MYPE Tributario (RMT).
 
-= Enfoque de Gestión de Proyectos y Método de Ejecución
+= Enfoque de Gestión y Planificación del Proyecto
 
-Para transformar la propuesta tecnológica en un producto reproducible dentro de una ventana académica de 4.5 semanas (13 de noviembre al 14 de diciembre de 2026), se adoptó un enfoque de gestión híbrido que combina la línea base estructurada del PMBOK @pmi2021pmbok (alcance, EDT de 4 niveles, ruta crítica PERT/CPM, matriz de riesgos y Valor Ganado EVM) con iteraciones ágiles tipo Scrumban organizadas en 5 hitos y 20 ítems en GitHub Projects.
+Para transformar la propuesta tecnológica en un producto reproducible dentro de una ventana de 4.5 semanas (13 de noviembre al 14 de diciembre de 2026), se adoptó un enfoque de gestión híbrido que integra la línea base formal del PMBOK @pmi2021pmbok (alcance, EDT, ruta crítica PERT/CPM, COCOMO II, matriz de riesgos, criterios de calidad y Valor Ganado EVM) con ejecución iterativa Scrumban en 5 hitos y 20 paquetes de trabajo trazados en GitHub Projects.
 
-== Validación de Campo y Viabilidad del Emprendimiento
+== Validación de Campo y Viabilidad de Emprendimiento
 
-Se aplicó un diagnóstico estructurado a 18 microcomerciantes minoristas en mercados tradicionales de Arequipa (Plataforma Comercial Andrés Avelino Cáceres y Mercado San Camilo), confirmando que el 83.3% registra ventas y "fiados" en cuadernos físicos, el 66.7% reporta vulnerabilidad ante comprobantes falsos ("yapazo"), el 77.8% evita delegar el cobro digital por exposición de su cuenta personal, y el 94.4% rechaza comisiones porcentuales del 3.2%–4.5%.
+Se ejecutó un diagnóstico estructurado con 18 microcomerciantes minoristas en mercados tradicionales de Arequipa (Plataforma Comercial Andrés Avelino Cáceres y Mercado San Camilo, 1–4 trabajadores por puesto): el 83.3% registra ventas y "fiados" en cuadernos físicos, el 66.7% reporta pérdidas o temor ante comprobantes falsos ("yapazo"), el 77.8% evita delegar cobros digitales por exposición patrimonial, el 94.4% rechaza tasas POS del 3.2%–4.5% y el 88.9% desconoce su proximidad a los límites del Nuevo RUS.
 
-Bajo una estructura jurídica E.I.R.L. acogida al Régimen MYPE Tributario (RMT) y tarifa plana de S/ 20.00 mensuales por puesto (base imponible S/ 16.95 + IGV S/ 3.05), el modelo alcanza el punto de equilibrio en 189 puestos activos (`CF = S/ 2,830/mes`, `MC = S/ 15.00/puesto`), proyectando a 12 meses un `VAN = +S/ 16,420.00` (COK 15%) y una `TIR = 48.6%`.
+Bajo una figura jurídica E.I.R.L. acogida al Régimen MYPE Tributario (RMT) y tarifa plana de S/ 20.00 mensuales por puesto (base imponible S/ 16.95 + IGV S/ 3.05, frente a S/ 442.50–S/ 585.00 en alternativas porcentuales para ventas de S/ 500/día), el modelo contempla costos fijos operativos `CF = S/ 2,830.00/mes` y margen de contribución unitario `MC = S/ 15.00/puesto`, logrando el punto de equilibrio en 189 puestos activos. Con una inversión inicial de S/ 12,000 y rampa de adopción de 60 a 650 puestos en 12 meses (COK 15%), la evaluación financiera arroja `VAN = +S/ 16,420.00` (> 0), `TIR = 48.6%` y recuperación de inversión en el mes 8.
 
-== Método de Ingeniería, Control de Cambios y Calidad
+== Alcance, EDT de 4 Niveles y Matriz RACI
 
-La arquitectura del software siguió estrictamente el principio de Arquitectura Limpia / Hexagonal @martin2017clean en el servidor y patrón MVVM desacoplado en el cliente móvil. Durante el corte del Hito 2 se aprobó la Solicitud de Cambio Controlada `CR-01` (24 de noviembre de 2026), reemplazando el prototipo interpretado inicial por *Go 1.26* en el servidor (compilación y pruebas con `-race` en `< 1.2 s`, SQLite embebido `modernc.org/sqlite` y verificación automatizada de fronteras hexagonales `arch_test.go`) junto con *Flutter 3.50* en el cliente móvil y *Maestro 2.14* para pruebas táctiles end-to-end reales sobre emulador Android.
+El enunciado del alcance incluyó 11 capacidades verificables (Onboarding KYC con CCI EEDE, RBAC `OWNER/CLERK`, Numpad POS, QR Dinámico + HMAC-SHA256, WebSocket, cola *Offline-First*, inventario/stock mínimo, fiados, arqueo ciego, Guardián Nuevo RUS 80% y QA E2E en Android), excluyendo credenciales productivas bancarias reales y emisión directa ante SUNAT OSE. La Estructura de Desglose del Trabajo (EDT/WBS) descompone el proyecto en 5 ramas de nivel 2 y 18 paquetes de trabajo de nivel 3 (`1.1 Gestión PMBOK/EVM`, `1.2 BDD y Dominio Core`, `1.3 FinTech BaaS & Seguridad`, `1.4 Cliente Móvil Flutter & Offline`, `1.5 Tributación RUS, QA E2E & Cierre`).
 
-= Indicadores, Resultados y Discusión
+#figure(
+  {
+    set text(size: 8pt)
+    table(
+      columns: (2.2fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr),
+      stroke: 0.5pt + luma(180),
+      table.header([*Paquete EDT / Hitos*], [*Alvaro*], [*Denise*], [*Sergio*], [*Mathias*], [*Fabiana*]),
+      [1.1 Gestión PMBOK, EVM & Tablero Project #2], [*A / R*], [C], [C], [C], [C],
+      [1.2 BDD, ADR Hexagonal & Dominio (`#2`–`#10`)], [*A / R* (`#7`)], [R (`#3,#8`)], [R (`#4,#9`)], [R (`#5,#10`)], [R (`#6`)],
+      [1.3 Ligo BaaS, QR, HMAC & WS (`#11`–`#13`,`#18`)], [R (`#18`)], [*R (`#12`)*], [*R (`#13`)*], [I], [*R (`#11`)*],
+      [1.4 Flutter POS, Offline & RBAC (`#14`–`#16`,`#19`)], [R (`#16`)], [*R (`#19`)*], [C], [*R (`#14`)*], [*R (`#15`)*],
+      [1.5 Guardián RUS, QA Maestro & Cierre (`#17,#20,#21`)], [C], [C], [*R (`#20`)*], [*R (`#17`)*], [*A / R (`#21`)*],
+    )
+  },
+  caption: [Matriz de responsabilidades RACI (`A`: Aprobador, `R`: Responsable, `C`: Consultado, `I`: Informado).],
+)<tab:raci>
 
-== Indicadores de Gestión Plan vs. Real (EVM)
+== Estimación de Esfuerzo (COCOMO II), Presupuesto y Ruta Crítica
 
-La @tab:evm resume el seguimiento acumulado del proyecto frente a un presupuesto base valorizado `BAC = S/ 18,400.00` (107 Story Points):
+El tamaño funcional del sistema se cuantificó en *107 Story Points (20 ítems)* y *4.2 KSLOC efectivos* (Go 1.26, Dart/Flutter, Maestro YAML y Typst). Aplicando el modelo paramétrico *COCOMO II Post-Arquitectura* (`PM = A × (KSLOC)^E × EAF`, con `A = 2.94`, exponente de escala `E = 1.10` y factor de ajuste de esfuerzo `EAF = 0.92` por alta cohesión modular y herramientas de compilación rápida), se obtiene un esfuerzo nominal tradicional de `13.1 persona-mes`, optimizado en la ventana académica mediante reutilización de patrones hexagonales y pruebas automatizadas rápidas a *495 horas reales* entre los 5 integrantes (99 h/persona). Valorizado a S/ 35.00/h más infraestructura Sandbox/Cloud (S/ 275.00) y reserva de contingencia (S/ 800.00), se fijó un Presupuesto Base *BAC = S/ 18,400.00*.
+
+Mediante el método *PERT/CPM*, se modeló el grafo de dependencias nativas (`blockedBy` / `blocking`) en GitHub, identificando la *Ruta Crítica* (holgura = 0 días): `#2–#5 (BDD)` → `#6 (ADR-01)` → `#7 (Dominio)` → `#11 (Ligo BaaS)` → `#18 (QR Dinámico)` → `#12 (Webhook HMAC)` → `#13 (WebSocket Hub)` → `#17 (QA E2E Maestro)` → `#21 (Cierre)`, mientras las ramas de Fiados (`#10`), Offline (`#15–#16`) y Guardián RUS (`#20`) operaron en paralelo con holguras de 1 a 3 días.
+
+== Plan de Aseguramiento de Calidad y Gestión de Riesgos
+
+Para objetivar la calidad del producto y del proceso, se definieron métricas y umbrales de aceptación cuantitativos antes del inicio de la construcción (@tab:calidad) y una matriz de 6 riesgos técnicos y operativos (@tab:riesgos).
+
+#figure(
+  {
+    set text(size: 8pt)
+    table(
+      columns: (1.4fr, 1.3fr, 1.1fr, 1.2fr),
+      stroke: 0.5pt + luma(180),
+      table.header([*Atributo de Calidad*], [*Métrica / Criterio*], [*Umbral Objetivo*], [*Resultado Verificado*]),
+      [Mantenibilidad (Clean Arch)], [Violaciones entre capas en Go], [`0` (`arch_test.go`)], [`0` violaciones (`PASS`)],
+      [Velocidad de Verificación], [Tiempo de `go test -race` + `vet`], [`< 3 s`], [`1.15 s` (`6/6` suites)],
+      [Seguridad Anti-Fraude], [Rechazo HMAC falso y RBAC `CLERK`], [`100%` (`HTTP 401/403`)], [`100%` verificado en API y E2E],
+      [Calidad UI Móvil], [Advertencias y desbordamientos], [`0` lints, `0` overflows], [`0` issues, probado a `340px`],
+      [Completitud Funcional], [Cobertura de flujos E2E reales], [`>= 90%` funcionalidades], [`5/5` Maestro Android + `integration_test`],
+    )
+  },
+  caption: [Criterios de aseguramiento de calidad y resultados medidos.],
+)<tab:calidad>
+
+#figure(
+  {
+    set text(size: 8pt)
+    table(
+      columns: (0.6fr, 1.7fr, 0.7fr, 2.0fr, 0.8fr),
+      stroke: 0.5pt + luma(180),
+      table.header([*ID*], [*Riesgo Identificado*], [*Sev.*], [*Mitigación Aplicada*], [*Resp.*]),
+      [R-01], [Lentitud de build o fallos en cliente/servidor JS], [16], [Cambio `CR-01`: adoptar Go 1.26 (`<1.2s`) + Flutter 3.50], [Alvaro],
+      [R-02], [Fraude por captura falsa ("yapazo") o replay], [15], [Firma `HMAC-SHA256` constante (`hmac.Equal`) + idempotencia], [Denise],
+      [R-03], [Pérdida de ventas sin señal en mercado], [16], [Cola *Offline-First* local con UUID y `/sync/batch`], [Fabiana],
+      [R-04], [Exposición del saldo del dueño al empleado], [15], [RBAC asimétrico doble: middleware `403` + UI sin pestaña], [Denise],
+      [R-05], [Inestabilidad en pruebas E2E móviles Android], [12], [`ValueKey`, `Semantics` explícitos y flujos Maestro 2.14], [Mathias],
+      [R-06], [Cruce inadvertido del tope Nuevo RUS], [12], [Cálculo acumulado y alerta automática al `80%` vía WS], [Sergio],
+    )
+  },
+  caption: [Matriz de gestión de riesgos (`Severidad = Probabilidad × Impacto`, escala 1–25).],
+)<tab:riesgos>
+
+= Ejecución, Control y Evidencias en GitHub Projects
+
+== Seguimiento del Tablero, Kanban y Cronograma Gantt
+
+El seguimiento diario se ejecutó en *GitHub Project #2* (`GPS - ERP Móvil para Microcomerciantes`), integrando vista tabular con responsables, tablero Kanban con flujo continuo (@fig:gh_tabla) y cronograma Roadmap/Gantt con fechas de inicio/fin y dependencias nativas `blockedBy` (@fig:gh_crono).
+
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    gutter: 8pt,
+    image("../src/img/tabla.png", width: 100%),
+    image("../src/img/kanban.png", width: 100%),
+  ),
+  caption: [Evidencia en GitHub Project #2: vista de tabla con asignaciones del equipo (izquierda) y tablero Kanban `20/20 Done` (derecha).],
+)<fig:gh_tabla>
+
+#figure(
+  image("../src/img/crono.png", width: 92%),
+  caption: [Vista Roadmap / Gantt en GitHub Project #2 con fechas planificadas, responsables y trazabilidad hasta el cierre.],
+)<fig:gh_crono>
+
+== Indicadores Plan vs. Real (EVM), Control de Cambios (`CR-01`) y Acciones Correctivas
+
+La @tab:evm presenta el seguimiento acumulado mediante Gestión del Valor Ganado (EVM) frente a `BAC = S/ 18,400.00`. Ante la desviación de ritmo detectada en el Hito 2 (`SPI = 0.95`), el comité aprobó la *Solicitud de Cambio Controlada `CR-01`* (24 Nov): migrar el servidor a *Go 1.26* con SQLite embebido y estandarizar pruebas táctiles reales con *Maestro 2.14*, ajustando la entrega final del 10 al 14 de diciembre (`+4 días`, logrando un ahorro neto de `S/ 450.00` por reducción de tiempo de compilación y depuración). Adicionalmente, se ejecutaron dos acciones correctivas documentadas: *AC-01* (automatización vía script `sync_github_project.py` tras detectar que faltaban las issues `#17–#21` y dependencias `blockedBy` en el tablero inicial) y *AC-02* (corrección de un *overflow* de `7.1 px` en el selector Nuevo RUS detectado al probar en smartphone físico Android `2409BRN2CL`, protegido mediante test de regresión a `340 px`).
 
 #figure(
   {
@@ -165,22 +246,44 @@ La @tab:evm resume el seguimiento acumulado del proyecto frente a un presupuesto
       [H1: BDD y ADR (18 Nov)], [4,127], [4,127], [3,950], [1.00], [1.04], [Línea base aprobada],
       [H2: Core Dominio (24 Nov)], [7,566], [7,200], [7,450], [0.95], [0.97], [Se aprueba cambio CR-01],
       [H3: FinTech HMAC (30 Nov)], [12,037], [11,500], [11,900], [0.96], [0.97], [Estabilización en Go 1.26],
-      [H4: App Flutter (06 Dic)], [16,508], [15,820], [16,200], [0.96], [0.98], [Ajuste dependencias nativas],
-      [*H5: Cierre & E2E (14 Dic)*], [*18,400*], [*18,400*], [*17,950*], [*1.00*], [*1.03*], [*20/20 issues cerradas*],
+      [H4: App Flutter (06 Dic)], [16,508], [15,820], [16,200], [0.96], [0.98], [AC-01: sync Project #2],
+      [*H5: Cierre & E2E (14 Dic)*], [*18,400*], [*18,400*], [*17,950*], [*1.00*], [*1.03*], [*20/20 cerradas + AC-02*],
     )
   },
   caption: [Seguimiento de Valor Ganado (EVM) por hito de control.],
 )<tab:evm>
 
-== Resultados Técnicos y Verificación End-to-End
+= Producto, Trazabilidad, Resultados y Discusión
 
-Las pruebas automatizadas ejecutadas sobre el producto final verifican la operatividad integral del sistema (>90% de funcionalidad de negocio):
-- *Backend Go 1.26:* 6/6 suites aprobadas con detector de condiciones de carrera (`go test -race`), incluyendo `TestHexagonalArchitectureBoundaries` (0 violaciones entre capas), `TestWebhookHMACAntiFraudAndIdempotency` (100% rechazo HTTP 401 ante firmas adulteradas e idempotencia ante reintentos) y `TestFullAPIRBACWebSocketOfflineSyncAndRUS`.
-- *Cliente Móvil Flutter 3.50 & E2E Android:* `flutter analyze` con 0 advertencias, 3/3 pruebas de widgets/lógica offline aprobadas, `integration_test` nativo y 5 flujos E2E táctiles ejecutados con *Maestro 2.14* sobre emulador Android `Pixel8` cubriendo Onboarding KYC, RBAC asimétrico, QR Dinámico + Anti-Yapazo + WebSocket, Inventario/Fiados, Cola Offline-First, Arqueo Ciego y Guardián Nuevo RUS (>= 80%).
+== Matriz de Trazabilidad y Verificación End-to-End
+
+Cada requisito funcional y no funcional quedó trazado desde su paquete EDT e issue de GitHub hasta la prueba automatizada que lo valida (@tab:trazabilidad). La ejecución en el entorno final confirma una operatividad superior al 90% de la solución: 6/6 suites en Go con `-race`, 4/4 pruebas de widgets/unidad en Flutter (`0` advertencias), `integration_test` nativo contra servidor Go real y *5/5 flujos E2E táctiles en Maestro 2.14* sobre Android (`Pixel8`) más despliegue interactivo en dispositivo físico USB-C (`2409BRN2CL`) con botón idempotente de reinicio para demostraciones repetibles.
+
+#figure(
+  {
+    set text(size: 7.8pt)
+    table(
+      columns: (0.6fr, 1.5fr, 0.7fr, 0.8fr, 1.6fr),
+      stroke: 0.5pt + luma(180),
+      table.header([*Req.*], [*Capacidad*], [*EDT*], [*Issues*], [*Evidencia de Verificación*]),
+      [RF-01], [Onboarding KYC + CCI EEDE], [1.3.1], [`#2, #11`], [`01_onboarding_and_rbac.yaml`],
+      [RF-02], [RBAC Asimétrico Dueño/Operador], [1.4.4], [`#19`], [`TestFullAPIRBAC...`, `widget_test`, Maestro `01`],
+      [RF-03], [Numpad POS + Carrito rápido], [1.4.1], [`#3, #14`], [`widget_test`, Maestro `02`],
+      [RF-04], [QR Dinámico + HMAC + WebSocket], [1.3.2–4], [`#12,#13,#18`], [`TestWebhookHMAC...`, Maestro `02`],
+      [RF-05], [Inventario + Alerta Stock Mínimo], [1.2.4], [`#4, #9`], [`TestProductStock...`, Maestro `03`],
+      [RF-06], [Cuentas Corrientes ("Fiados")], [1.2.4], [`#5, #10`], [`TestProductStock...`, Maestro `03`],
+      [RF-07], [Cola Offline-First + Sync Batch], [1.4.2–3], [`#15, #16`], [`Offline outbox...`, Maestro `04`],
+      [RF-08], [Turno de Caja + Arqueo Ciego], [1.2.4], [`#8`], [`TestBlindShiftVariance`, Maestro `04`],
+      [RF-09], [Guardián Nuevo RUS 80% + PayOut], [1.5.1], [`#20`], [`TestNuevoRUSThresholdAlerts`, Maestro `05`],
+      [RNF-01], [Arquitectura Hexagonal + Cierre], [1.2.2], [`#6, #7, #21`], [`TestHexagonalArchitectureBoundaries`, CI],
+    )
+  },
+  caption: [Matriz de trazabilidad requisito–EDT–issue–verificación.],
+)<tab:trazabilidad>
 
 == Discusión
 
-Los resultados demuestran que la combinación de gestión híbrida (dependencias nativas `blockedBy` en GitHub Projects + control EVM + solicitud `CR-01`) con una pila tecnológica de verificación ultra rápida (Go 1.26 + Flutter) permite mitigar tempranamente los riesgos de integración y calidad. La principal limitación del alcance actual radica en el uso del entorno Sandbox criptográfico de Ligo Connect en lugar de credenciales bancarias productivas y emisión real ante SUNAT OSE; sin embargo, al respetar estrictamente los contratos de puertos hexagonales (`LigoBaaSClient` y `WebhookVerifier`), el reemplazo hacia producción requiere únicamente un nuevo adaptador de infraestructura sin alterar las reglas de dominio.
+Los indicadores obtenidos (`SPI = 1.00`, `CPI = 1.03`, `0` violaciones hexagonales, `5/5` flujos Android E2E) evidencian que combinar planificación estructurada (EDT, PERT/CPM, COCOMO II, EVM) con dependencias nativas en GitHub y un stack compilado de verificación veloz (Go 1.26 + Flutter) reduce el retrabajo de integración y acelera la detección temprana de defectos. La principal limitación del alcance actual reside en la simulación criptográfica Sandbox de Ligo Connect y la ausencia de conexión directa a SUNAT OSE; no obstante, los contratos de puertos hexagonales (`LigoBaaSClient`, `WebhookVerifier`) permiten sustituir el adaptador Sandbox por credenciales productivas sin modificar las reglas de dominio.
 
 = Conclusiones
 
