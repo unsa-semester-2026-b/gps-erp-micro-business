@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 PATH := /home/alvaro9rqc/develop/flutter/bin:$(PATH)
 
-.PHONY: backend-test backend-build backend-run flutter-test flutter-apk docs e2e-maestro verify
+.PHONY: backend-test backend-build backend-run flutter-test flutter-apk docs e2e-maestro phone-demo verify
 
 backend-test:
 	cd backend && go vet ./... && go test -v -race ./...
@@ -24,5 +24,8 @@ docs:
 
 e2e-maestro:
 	maestro test e2e/maestro/
+
+phone-demo:
+	./scripts/run_phone_demo.sh
 
 verify: backend-test flutter-test
