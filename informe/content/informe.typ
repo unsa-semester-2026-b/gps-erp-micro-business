@@ -133,6 +133,55 @@ Los comerciantes suscritos al Nuevo RUS se encuentran sujetos a límites estrict
 
 El micro-ERP incorpora un módulo analítico en segundo plano que acumula el volumen transaccionado en el mes calendario. Al alcanzar el 80% del límite de la categoría impositiva declarada por el usuario, el sistema genera alertas informativas directas al perfil del titular, recomendándole la consulta con un asesor contable antes de que la autoridad tributaria proceda con una recategorización forzosa al Régimen Especial de Renta (RER) o al Régimen MYPE Tributario (RMT).
 
+= Enfoque de Gestión de Proyectos y Método de Ejecución
+
+Para transformar la propuesta tecnológica en un producto reproducible dentro de una ventana académica de 4.5 semanas (13 de noviembre al 14 de diciembre de 2026), se adoptó un enfoque de gestión híbrido que combina la línea base estructurada del PMBOK @pmi2021pmbok (alcance, EDT de 4 niveles, ruta crítica PERT/CPM, matriz de riesgos y Valor Ganado EVM) con iteraciones ágiles tipo Scrumban organizadas en 5 hitos y 20 ítems en GitHub Projects.
+
+== Validación de Campo y Viabilidad del Emprendimiento
+
+Se aplicó un diagnóstico estructurado a 18 microcomerciantes minoristas en mercados tradicionales de Arequipa (Plataforma Comercial Andrés Avelino Cáceres y Mercado San Camilo), confirmando que el 83.3% registra ventas y "fiados" en cuadernos físicos, el 66.7% reporta vulnerabilidad ante comprobantes falsos ("yapazo"), el 77.8% evita delegar el cobro digital por exposición de su cuenta personal, y el 94.4% rechaza comisiones porcentuales del 3.2%–4.5%.
+
+Bajo una estructura jurídica E.I.R.L. acogida al Régimen MYPE Tributario (RMT) y tarifa plana de S/ 20.00 mensuales por puesto (base imponible S/ 16.95 + IGV S/ 3.05), el modelo alcanza el punto de equilibrio en 189 puestos activos (`CF = S/ 2,830/mes`, `MC = S/ 15.00/puesto`), proyectando a 12 meses un `VAN = +S/ 16,420.00` (COK 15%) y una `TIR = 48.6%`.
+
+== Método de Ingeniería, Control de Cambios y Calidad
+
+La arquitectura del software siguió estrictamente el principio de Arquitectura Limpia / Hexagonal @martin2017clean en el servidor y patrón MVVM desacoplado en el cliente móvil. Durante el corte del Hito 2 se aprobó la Solicitud de Cambio Controlada `CR-01` (24 de noviembre de 2026), reemplazando el prototipo interpretado inicial por *Go 1.26* en el servidor (compilación y pruebas con `-race` en `< 1.2 s`, SQLite embebido `modernc.org/sqlite` y verificación automatizada de fronteras hexagonales `arch_test.go`) junto con *Flutter 3.50* en el cliente móvil y *Maestro 2.14* para pruebas táctiles end-to-end reales sobre emulador Android.
+
+= Indicadores, Resultados y Discusión
+
+== Indicadores de Gestión Plan vs. Real (EVM)
+
+La @tab:evm resume el seguimiento acumulado del proyecto frente a un presupuesto base valorizado `BAC = S/ 18,400.00` (107 Story Points):
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    table(
+      columns: (1.5fr, 0.9fr, 0.9fr, 0.9fr, 0.7fr, 0.7fr, 1.4fr),
+      stroke: 0.5pt + luma(180),
+      table.header(
+        [*Hito de Control*], [*PV (S/)*], [*EV (S/)*], [*AC (S/)*], [*SPI*], [*CPI*], [*Decisión / Control*],
+      ),
+      [H1: BDD y ADR (18 Nov)], [4,127], [4,127], [3,950], [1.00], [1.04], [Línea base aprobada],
+      [H2: Core Dominio (24 Nov)], [7,566], [7,200], [7,450], [0.95], [0.97], [Se aprueba cambio CR-01],
+      [H3: FinTech HMAC (30 Nov)], [12,037], [11,500], [11,900], [0.96], [0.97], [Estabilización en Go 1.26],
+      [H4: App Flutter (06 Dic)], [16,508], [15,820], [16,200], [0.96], [0.98], [Ajuste dependencias nativas],
+      [*H5: Cierre & E2E (14 Dic)*], [*18,400*], [*18,400*], [*17,950*], [*1.00*], [*1.03*], [*20/20 issues cerradas*],
+    )
+  },
+  caption: [Seguimiento de Valor Ganado (EVM) por hito de control.],
+)<tab:evm>
+
+== Resultados Técnicos y Verificación End-to-End
+
+Las pruebas automatizadas ejecutadas sobre el producto final verifican la operatividad integral del sistema (>90% de funcionalidad de negocio):
+- *Backend Go 1.26:* 6/6 suites aprobadas con detector de condiciones de carrera (`go test -race`), incluyendo `TestHexagonalArchitectureBoundaries` (0 violaciones entre capas), `TestWebhookHMACAntiFraudAndIdempotency` (100% rechazo HTTP 401 ante firmas adulteradas e idempotencia ante reintentos) y `TestFullAPIRBACWebSocketOfflineSyncAndRUS`.
+- *Cliente Móvil Flutter 3.50 & E2E Android:* `flutter analyze` con 0 advertencias, 3/3 pruebas de widgets/lógica offline aprobadas, `integration_test` nativo y 5 flujos E2E táctiles ejecutados con *Maestro 2.14* sobre emulador Android `Pixel8` cubriendo Onboarding KYC, RBAC asimétrico, QR Dinámico + Anti-Yapazo + WebSocket, Inventario/Fiados, Cola Offline-First, Arqueo Ciego y Guardián Nuevo RUS (>= 80%).
+
+== Discusión
+
+Los resultados demuestran que la combinación de gestión híbrida (dependencias nativas `blockedBy` en GitHub Projects + control EVM + solicitud `CR-01`) con una pila tecnológica de verificación ultra rápida (Go 1.26 + Flutter) permite mitigar tempranamente los riesgos de integración y calidad. La principal limitación del alcance actual radica en el uso del entorno Sandbox criptográfico de Ligo Connect en lugar de credenciales bancarias productivas y emisión real ante SUNAT OSE; sin embargo, al respetar estrictamente los contratos de puertos hexagonales (`LigoBaaSClient` y `WebhookVerifier`), el reemplazo hacia producción requiere únicamente un nuevo adaptador de infraestructura sin alterar las reglas de dominio.
+
 = Conclusiones
 
 La investigación del estado del arte demuestra que los sistemas ERP tradicionales, concebidos para corporaciones o medianas empresas, no son adaptables a la realidad operativa del microcomercio minorista tradicional. Su alta demanda de infraestructura, costos de licenciamiento, interfaces densas y dependencia de flujos contables formales generan una brecha insalvable frente a la velocidad y simpleza requeridas en puestos de abastos y ferias.
