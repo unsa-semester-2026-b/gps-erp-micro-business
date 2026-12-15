@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="820" height="270" rx="14" fill="#FFFFFF" stroke="#E7DEC8" stroke-width="1.5"/>
+  <text x="20" y="26" font-size="13.5" font-weight="bold" fill="#1B3B48">Grafo CPM Determinístico (blockedBy)</text>
+
+  <!-- Legend -->
+  <rect x="445" y="13" width="14" height="14" rx="3" fill="#DC2626"/>
+  <text x="465" y="24" font-size="11" fill="#1B3B48">Ruta Crítica (Holgura = 0d)</text>
+  <rect x="645" y="13" width="14" height="14" rx="3" fill="#1B3B48"/>
+  <text x="665" y="24" font-size="11" fill="#1B3B48">Paralela (1–3d)</text>
+
+  <defs>
+    <marker id="arrRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1B3B48"/>
+    </marker>
+  </defs>
+
+  <!-- Critical Path Row (y=68) -->
+  <rect x="18" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="56" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#2–#5</text>
+  <text x="56" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">BDD</text>
+
+  <line x1="94" y1="83" x2="112" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="114" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="152" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#6</text>
+  <text x="152" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">ADR-01</text>
+
+  <line x1="190" y1="83" x2="208" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="210" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="248" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#7</text>
+  <text x="248" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">Dominio</text>
+
+  <line x1="286" y1="83" x2="304" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="306" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="344" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#11</text>
+  <text x="344" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">Ligo BaaS</text>
+
+  <line x1="382" y1="83" x2="400" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="402" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="440" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#18</text>
+  <text x="440" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">QR Dinám.</text>
+
+  <line x1="478" y1="83" x2="496" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="498" y="60" width="76" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="536" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#12 → #13</text>
+  <text x="536" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">HMAC+WS</text>
+
+  <line x1="574" y1="83" x2="592" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="594" y="60" width="96" height="46" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="642" y="80" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">#17</text>
+  <text x="642" y="96" font-size="10" fill="#7F1D1D" text-anchor="middle">QA Maestro</text>
+
+  <line x1="690" y1="83" x2="710" y2="83" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="712" y="60" width="90" height="46" rx="8" fill="#0E9F6E" stroke="#065F46" stroke-width="2"/>
+  <text x="757" y="80" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">#21</text>
+  <text x="757" y="96" font-size="10" fill="#D1FAE5" text-anchor="middle">Cierre 14/12</text>
+
+  <!-- Parallel Branches -->
+  <path d="M 248 106 L 248 148 L 304 148" fill="none" stroke="#1B3B48" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <rect x="306" y="128" width="142" height="42" rx="8" fill="#FAF1DC" stroke="#1B3B48" stroke-width="1.5"/>
+  <text x="377" y="146" font-size="11" font-weight="bold" fill="#1B3B48" text-anchor="middle">#8, #9, #10 (Core)</text>
+  <text x="377" y="161" font-size="10" fill="#5B6B73" text-anchor="middle">Arqueo · Stock · Fiados</text>
+
+  <line x1="448" y1="149" x2="478" y2="149" stroke="#1B3B48" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <rect x="480" y="128" width="124" height="42" rx="8" fill="#FAF1DC" stroke="#1B3B48" stroke-width="1.5"/>
+  <text x="542" y="146" font-size="11" font-weight="bold" fill="#1B3B48" text-anchor="middle">#14, #19, #20</text>
+  <text x="542" y="161" font-size="10" fill="#5B6B73" text-anchor="middle">POS · RBAC · RUS 80%</text>
+  <path d="M 604 149 L 642 149 L 642 108" fill="none" stroke="#1B3B48" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+
+  <path d="M 152 106 L 152 212 L 304 212" fill="none" stroke="#1B3B48" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <rect x="306" y="190" width="160" height="42" rx="8" fill="#FAF1DC" stroke="#1B3B48" stroke-width="1.5"/>
+  <text x="386" y="208" font-size="11" font-weight="bold" fill="#1B3B48" text-anchor="middle">#15 → #16 (Offline)</text>
+  <text x="386" y="223" font-size="10" fill="#5B6B73" text-anchor="middle">LocalStore + Sync Batch</text>
+  <path d="M 466 211 L 642 211 L 642 108" fill="none" stroke="#1B3B48" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+
+  <text x="20" y="254" font-size="11" fill="#5B6B73">Nota: BDD = criterios Dado–Cuando–Entonces en #2–#5, validados con 5 flujos Maestro + integration_test.</text>
+</svg>

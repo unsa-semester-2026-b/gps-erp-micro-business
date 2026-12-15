@@ -135,7 +135,7 @@ El micro-ERP incorpora un módulo analítico en segundo plano que acumula el vol
 
 = Enfoque de Gestión y Planificación del Proyecto
 
-Para transformar la propuesta tecnológica en un producto reproducible dentro de una ventana de 4.5 semanas (13 de noviembre al 14 de diciembre de 2026), se adoptó un enfoque de gestión híbrido que integra la línea base formal del PMBOK @pmi2021pmbok (alcance, EDT, ruta crítica PERT/CPM, COCOMO II, matriz de riesgos, criterios de calidad y Valor Ganado EVM) con ejecución iterativa Scrumban en 5 hitos y 20 paquetes de trabajo trazados en GitHub Projects.
+Para transformar la propuesta tecnológica en un producto reproducible dentro de una ventana de 4.5 semanas (13 de noviembre al 14 de diciembre de 2026), se adoptó un enfoque de gestión híbrido que integra la línea base formal del PMBOK @pmi2021pmbok (alcance, EDT, ruta crítica por CPM determinístico, COCOMO II, matriz de riesgos, criterios de calidad y Valor Ganado EVM) con ejecución iterativa Scrumban en 5 hitos y 20 paquetes de trabajo trazados en GitHub Projects. Los requisitos funcionales iniciales (`#2`–`#5`) se redactaron bajo criterios BDD (*Dado–Cuando–Entonces*) y fueron validados de extremo a extremo mediante 5 flujos de Maestro e `integration_test`.
 
 == Validación de Campo y Viabilidad de Emprendimiento
 
@@ -156,8 +156,8 @@ El enunciado del alcance incluyó 11 capacidades verificables (Onboarding KYC co
       table.header([*Paquete EDT / Hitos*], [*Alvaro*], [*Denise*], [*Sergio*], [*Mathias*], [*Fabiana*]),
       [1.1 Gestión PMBOK, EVM & Tablero Project #2], [*A / R*], [C], [C], [C], [C],
       [1.2 BDD, ADR Hexagonal & Dominio (`#2`–`#10`)], [*A / R* (`#7`)], [R (`#3,#8`)], [R (`#4,#9`)], [R (`#5,#10`)], [R (`#6`)],
-      [1.3 Ligo BaaS, QR, HMAC & WS (`#11`–`#13`,`#18`)], [R (`#18`)], [*R (`#12`)*], [*R (`#13`)*], [I], [*R (`#11`)*],
-      [1.4 Flutter POS, Offline & RBAC (`#14`–`#16`,`#19`)], [R (`#16`)], [*R (`#19`)*], [C], [*R (`#14`)*], [*R (`#15`)*],
+      [1.3 Ligo BaaS, QR, HMAC & WS (`#11`–`#13`,`#18`)], [R (`#18`)], [*A / R (`#12`)*], [R (`#13`)], [I], [R (`#11`)],
+      [1.4 Flutter POS, Offline & RBAC (`#14`–`#16`,`#19`)], [R (`#16`)], [R (`#19`)], [C], [*A / R (`#14`)*], [R (`#15`)],
       [1.5 Guardián RUS, QA Maestro & Cierre (`#17,#20,#21`)], [C], [C], [*R (`#20`)*], [*R (`#17`)*], [*A / R (`#21`)*],
     )
   },
@@ -166,9 +166,9 @@ El enunciado del alcance incluyó 11 capacidades verificables (Onboarding KYC co
 
 == Estimación de Esfuerzo (COCOMO II), Presupuesto y Ruta Crítica
 
-El tamaño funcional del sistema se cuantificó en *107 Story Points (20 ítems)* y *4.2 KSLOC efectivos* (Go 1.26, Dart/Flutter, Maestro YAML y Typst). Aplicando el modelo paramétrico *COCOMO II Post-Arquitectura* (`PM = A × (KSLOC)^E × EAF`, con `A = 2.94`, exponente de escala `E = 1.10` y factor de ajuste de esfuerzo `EAF = 0.92` por alta cohesión modular y herramientas de compilación rápida), se obtiene un esfuerzo nominal tradicional de `13.1 persona-mes`, optimizado en la ventana académica mediante reutilización de patrones hexagonales y pruebas automatizadas rápidas a *495 horas reales* entre los 5 integrantes (99 h/persona). Valorizado a S/ 35.00/h más infraestructura Sandbox/Cloud (S/ 275.00) y reserva de contingencia (S/ 800.00), se fijó un Presupuesto Base *BAC = S/ 18,400.00*.
+El tamaño funcional del sistema se cuantificó en *107 Story Points (20 ítems)* y *4.2 KSLOC totales* (incluyendo código generado/boilerplate de `flutter create`, configuración Android/Linux y YAML de Maestro; la lógica propia efectiva equivale a ~2.1 KSLOC). Aplicando el modelo paramétrico *COCOMO II Post-Arquitectura* (`PM = A × (KSLOC)^E × EAF`, con `A = 2.94`, `E = 1.10` y `EAF = 0.92`), se obtiene una cota paramétrica superior de `13.1 persona-mes` (~2,000 h). Al contrastarla con la estimación *bottom-up* en Story Points y la reutilización de arquitectura hexagonal, el esfuerzo real planificado y ejecutado se situó en *495 horas reales* entre los 5 integrantes (99 h/persona). Valorizado a una tarifa académica referencial de S/ 35.00/h más infraestructura Sandbox/Cloud (S/ 275.00) y reserva de contingencia (S/ 800.00), se fijó un Presupuesto Base *BAC = S/ 18,400.00*.
 
-Mediante el método *PERT/CPM*, se modeló el grafo de dependencias nativas (`blockedBy` / `blocking`) en GitHub, identificando la *Ruta Crítica* (holgura = 0 días): `#2–#5 (BDD)` → `#6 (ADR-01)` → `#7 (Dominio)` → `#11 (Ligo BaaS)` → `#18 (QR Dinámico)` → `#12 (Webhook HMAC)` → `#13 (WebSocket Hub)` → `#17 (QA E2E Maestro)` → `#21 (Cierre)`, mientras las ramas de Fiados (`#10`), Offline (`#15–#16`) y Guardián RUS (`#20`) operaron en paralelo con holguras de 1 a 3 días.
+Mediante el *Método de la Ruta Crítica (CPM determinístico)* sobre el grafo de dependencias nativas (`blockedBy` / `blocking`) en GitHub, se identificó la *Ruta Crítica* (holgura = 0 días): `#2–#5 (BDD)` → `#6 (ADR-01)` → `#7 (Dominio)` → `#11 (Ligo BaaS)` → `#18 (QR Dinámico)` → `#12 (Webhook HMAC)` → `#13 (WebSocket Hub)` → `#17 (QA E2E Maestro)` → `#21 (Cierre)`, mientras las ramas de Fiados (`#10`), Offline (`#15–#16`) y Guardián RUS (`#20`) operaron en paralelo con holguras de 1 a 3 días.
 
 == Plan de Aseguramiento de Calidad y Gestión de Riesgos
 
@@ -232,7 +232,7 @@ El seguimiento diario se ejecutó en *GitHub Project #2* (`GPS - ERP Móvil para
 
 == Indicadores Plan vs. Real (EVM), Control de Cambios (`CR-01`) y Acciones Correctivas
 
-La @tab:evm presenta el seguimiento acumulado mediante Gestión del Valor Ganado (EVM) frente a `BAC = S/ 18,400.00`. Ante la desviación de ritmo detectada en el Hito 2 (`SPI = 0.95`), el comité aprobó la *Solicitud de Cambio Controlada `CR-01`* (24 Nov): migrar el servidor a *Go 1.26* con SQLite embebido y estandarizar pruebas táctiles reales con *Maestro 2.14*, ajustando la entrega final del 10 al 14 de diciembre (`+4 días`, logrando un ahorro neto de `S/ 450.00` por reducción de tiempo de compilación y depuración). Adicionalmente, se ejecutaron dos acciones correctivas documentadas: *AC-01* (automatización vía script `sync_github_project.py` tras detectar que faltaban las issues `#17–#21` y dependencias `blockedBy` en el tablero inicial) y *AC-02* (corrección de un *overflow* de `7.1 px` en el selector Nuevo RUS detectado al probar en smartphone físico Android `2409BRN2CL`, protegido mediante test de regresión a `340 px`).
+La @tab:evm presenta el seguimiento acumulado mediante Gestión del Valor Ganado (EVM) frente a `BAC = S/ 18,400.00`, donde el Costo Real (`AC = S/ 17,950.00`) representa horas reales registradas multiplicadas por la tarifa académica valorizada (`S/ 35.00/h`) más gastos operativos, y no desembolso de caja real. Ante la desviación de ritmo detectada en el Hito 2 (`SPI = 0.95`), el comité aprobó la *Solicitud de Cambio Controlada `CR-01`* (24 Nov): migrar el servidor a *Go 1.26* con SQLite embebido y estandarizar pruebas táctiles reales con *Maestro 2.14*, ajustando la entrega final del 10 al 14 de diciembre (`+4 días`, logrando un ahorro neto de `S/ 450.00` por reducción de tiempo de compilación y depuración). Adicionalmente, se ejecutaron dos acciones correctivas documentadas: *AC-01* (automatización vía script `sync_github_project.py` tras detectar que faltaban las issues `#17–#21` y dependencias `blockedBy` en el tablero inicial) y *AC-02* (corrección de un *overflow* de `7.1 px` en el selector Nuevo RUS detectado al probar en smartphone físico Android `2409BRN2CL`, protegido mediante test de regresión a `340 px`).
 
 #figure(
   {
@@ -283,7 +283,7 @@ Cada requisito funcional y no funcional quedó trazado desde su paquete EDT e is
 
 == Discusión
 
-Los indicadores obtenidos (`SPI = 1.00`, `CPI = 1.03`, `0` violaciones hexagonales, `5/5` flujos Android E2E) evidencian que combinar planificación estructurada (EDT, PERT/CPM, COCOMO II, EVM) con dependencias nativas en GitHub y un stack compilado de verificación veloz (Go 1.26 + Flutter) reduce el retrabajo de integración y acelera la detección temprana de defectos. La principal limitación del alcance actual reside en la simulación criptográfica Sandbox de Ligo Connect y la ausencia de conexión directa a SUNAT OSE; no obstante, los contratos de puertos hexagonales (`LigoBaaSClient`, `WebhookVerifier`) permiten sustituir el adaptador Sandbox por credenciales productivas sin modificar las reglas de dominio.
+Los indicadores obtenidos (`SPI = 1.00`, `CPI = 1.03`, `0` violaciones hexagonales, `5/5` flujos Android E2E) evidencian que combinar planificación estructurada (EDT, CPM determinístico, COCOMO II calibrado, EVM) con dependencias nativas en GitHub y un stack compilado de verificación veloz (Go 1.26 + Flutter) reduce el retrabajo de integración y acelera la detección temprana de defectos. La principal limitación del alcance actual reside en la simulación criptográfica Sandbox de Ligo Connect y la ausencia de conexión directa a SUNAT OSE; no obstante, los contratos de puertos hexagonales (`LigoBaaSClient`, `WebhookVerifier`) permiten sustituir el adaptador Sandbox por credenciales productivas sin modificar las reglas de dominio.
 
 = Conclusiones
 

@@ -66,9 +66,9 @@ Sistema Micro-ERP móvil *Offline-First* compuesto por una aplicación móvil **
 | **1.1 Gestión PMBOK, EVM & Tablero Project #2** | **A / R** | C | C | C | C |
 | **1.2.1–1.2.2 BDD & ADR Arquitectura Hexagonal (`#2`–`#6`)** | **A** | R (`#3`) | R (`#4`) | R (`#5`) | **R (`#6`)** |
 | **1.2.3–1.2.4 Dominio Puro & Casos de Uso Core (`#7`–`#10`)** | **R (`#7`)** | **R (`#8`)** | **R (`#9`)** | **R (`#10`)** | C |
-| **1.3.1–1.3.2 BaaS Ligo KYC & QR Dinámico (`#11`, `#18`)** | **R (`#18`)** | C | C | I | **R (`#11`)** |
-| **1.3.3–1.3.4 Webhooks HMAC & WebSocket Hub (`#12`, `#13`)** | C | **R (`#12`)** | **R (`#13`)** | I | C |
-| **1.4.1–1.4.4 App Flutter POS, Offline & RBAC (`#14`–`#16`, `#19`)** | **R (`#16`)** | **R (`#19`)** | C | **R (`#14`)** | **R (`#15`)** |
+| **1.3.1–1.3.2 BaaS Ligo KYC & QR Dinámico (`#11`, `#18`)** | R (`#18`) | **A** | C | I | **R (`#11`)** |
+| **1.3.3–1.3.4 Webhooks HMAC & WebSocket Hub (`#12`, `#13`)** | C | **A / R (`#12`)** | **R (`#13`)** | I | C |
+| **1.4.1–1.4.4 App Flutter POS, Offline & RBAC (`#14`–`#16`, `#19`)** | R (`#16`) | R (`#19`) | C | **A / R (`#14`)** | R (`#15`) |
 | **1.5.1 Guardián Nuevo RUS (`#20`)** | C | I | **R (`#20`)** | C | I |
 | **1.5.2 QA, `arch_test`, `integration_test` & Maestro (`#17`)** | C | C | C | **R (`#17`)** | C |
 | **1.5.3 Artículo, Slides & Sustentación (`#21`)** | C | C | C | C | **A / R (`#21`)** |

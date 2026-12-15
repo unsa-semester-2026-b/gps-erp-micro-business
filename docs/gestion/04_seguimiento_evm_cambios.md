@@ -2,7 +2,7 @@
 
 ## 1. Seguimiento Plan vs. Real mediante Gestión del Valor Ganado (EVM)
 
-**Presupuesto Base (BAC):** `S/ 18,400.00` · **Total Story Points:** `107 SP` (~`S/ 171.96 / SP` valorizado en tiempo-esfuerzo).
+**Presupuesto Base (BAC):** `S/ 18,400.00` · **Total Story Points:** `107 SP` (`AC` representa horas reales registradas × tarifa académica valorizada `S/ 35.00/h` + gastos, no desembolso de caja real).
 
 | Corte / Hito | Fecha Corte | PV (Plan) | EV (Ganado) | AC (Real) | SV (`EV-PV`) | CV (`EV-AC`) | SPI (`EV/PV`) | CPI (`EV/AC`) | Interpretación y Acción |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |

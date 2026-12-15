@@ -35,11 +35,9 @@ I also implemented the **SQLite storage layer** and the **Ligo BaaS Sandbox adap
 ## 3. Sergio Hancco (`@shanccom`) — Estimation (COCOMO II), Quality & Real-Time / RUS (~1:45 min)
 
 "Hello, I am Sergio Hancco.  
-For effort and cost planning, we sized the system at **107 Story Points** across 20 GitHub issues—around **4.2 KSLOC**. Using **COCOMO II Post-Architecture**, a traditional team would need **13.1 person-months**. By using clean modular layers and fast tooling, we compressed delivery into **4.5 weeks** with 5 developers (**495 hours**) and a planned budget (**BAC**) of **18,400 soles**.
+For effort planning, we sized the system at **107 Story Points** across 20 issues—around **4.2 KSLOC** total, including generated Flutter and Maestro boilerplate. Using **COCOMO II Post-Architecture** (`2.94 × 4.2^1.10 × 0.92`) gave **13.1 person-months** (~2,000 hours) as an upper parametric bound. Comparing that with our bottom-up agile estimate and hexagonal reuse gave **495 real hours** across 5 developers, setting our **BAC** at **18,400 soles**.
 
-We set strict **Quality Criteria**: zero hexagonal layer violations checked by `arch_test.go`, sub-2-second backend tests with race detection, zero Flutter lint warnings, and over 90% E2E coverage.
-
-In code, I built the **WebSocket real-time hub** (notifying payment confirmation in milliseconds), **inventory management with low-stock alerts**, and the **Nuevo RUS Tax Guardian**. It tracks monthly sales and alerts the owner at **80%** of the SUNAT limit—4,000 or 6,400 soles—preventing forced tax regime penalties. Thank you."
+We enforced strict **Quality Criteria**: zero hexagonal violations checked by `arch_test.go`, sub-2-second Go tests, zero Flutter lints, and over 90% E2E coverage. In code, I built the **WebSocket real-time hub**, **stock alerts**, and the **Nuevo RUS Tax Guardian**, alerting the owner at **80%** of the SUNAT limit. Thank you."
 
 *(~160 words · ~1:25 min speaking)*
 
@@ -61,9 +59,9 @@ To solve **R-04**, I built **Asymmetric RBAC** and **Blind Cash Shift Closing (A
 ## 5. Alvaro Quispe (`@alvaro9rqc`) — Governance, EVM, Change Control & Live Demo (~2:00 min total)
 
 ### Part A — Spoken Summary (~0:40 min, ~85 words)
-"Hello, I am Alvaro Quispe. We managed the project using a hybrid **PMBOK + Scrumban** approach in **GitHub Project #2**, with full Roadmap dates and **native `blockedBy` task dependencies** defining our Critical Path.
+"Hello, I am Alvaro Quispe. We managed the project using a hybrid **PMBOK + Scrumban** approach in **GitHub Project #2**, applying deterministic **CPM (Critical Path Method)** over native `blockedBy` dependencies, plus **BDD** (*Given-When-Then* acceptance criteria in `#2–#5`) validated automatically by Maestro.
 
-During Milestone 2, our schedule slowed slightly (**SPI 0.95**). We executed **Change Request CR-01**: switching the backend to **Go 1.26** and mobile to **Flutter 3.50**, extending closure by 4 days to December 14. Thanks to Go's speed, we finished on schedule (**SPI 1.00**) and under budget (**CPI 1.03**, saving 450 soles). Now let's see the live app on my phone."
+During Milestone 2, our schedule dipped (**SPI 0.95**). We approved **CR-01**: migrating to **Go 1.26** and **Flutter 3.50**, extending closure by 4 days to December 14. Note that **AC (17,950 soles)** reflects real hours × valued academic rate (35 soles/hour), not cash spent. We closed on schedule (**SPI 1.00**) and under budget (**CPI 1.03**). Now let's see the live app on my phone."
 
 ### Part B — Live Phone Demo Script (`scrcpy` on PC screen, ~1:15 min)
 > **Before presenting:** Run `./scripts/run_phone_demo.sh` (or tap `Reiniciar Datos Demo (Idempotente)` on the login screen so everything starts clean every time!).
@@ -87,3 +85,12 @@ During Milestone 2, our schedule slowed slightly (**SPI 0.95**). We executed **C
      - **Nuevo RUS Guardian Alert (`80.8%`)** triggered automatically after crossing `S/ 4,000`
      - Tap **`Retirar Fondos (PayOut 24/7)`** -> **`Autorizar Retiro`** -> show balance drop cleanly.
    - End: *"Thank you, we are ready for your questions."*
+
+---
+
+## Quick Q&A Cheat Sheet (If the Professor Asks About Methodology)
+
+1. **COCOMO II (`13.1 PM` vs `495 h`):** *"The 4.2 KSLOC includes generated Flutter/Android/Maestro boilerplate. Our custom logic is ~2.1 KSLOC, so COCOMO II served as an upper parametric bound calibrated against our 107 SP bottom-up estimate (495 h) and hexagonal reuse."*
+2. **CPM vs PERT:** *"We applied deterministic CPM over GitHub's native `blockedBy` dependency graph and Roadmap/Gantt—we did not use 3-point probabilistic PERT times (O/M/P)."*
+3. **EVM `AC` (`S/ 17,950`):** *"AC is valued effort: real logged hours × academic rate (`S/ 35/h`) plus sandbox expenses, not real cash disbursement."*
+4. **RACI & BDD:** *"Every row in our RACI matrix has exactly one Accountable (`A`) owner. BDD refers to the Given-When-Then acceptance criteria in issues `#2–#5`, verified by our 5 Maestro flows and `integration_test`."*

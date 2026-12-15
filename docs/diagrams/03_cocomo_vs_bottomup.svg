@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="640" height="280" rx="14" fill="#FFFFFF" stroke="#E7DEC8" stroke-width="1.5"/>
+  <text x="20" y="30" font-size="15" font-weight="bold" fill="#1B3B48">Calibración de Esfuerzo: Cota COCOMO II vs. Bottom-Up Ágil</text>
+
+  <!-- Left box: COCOMO II -->
+  <rect x="20" y="50" width="275" height="142" rx="10" fill="#FAF1DC" stroke="#D97706" stroke-width="1.5"/>
+  <text x="157" y="74" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">Cota Superior (COCOMO II)</text>
+  <text x="157" y="98" font-size="12" fill="#1B3B48" text-anchor="middle">2.94 × (4.2 KSLOC)^1.10 × 0.92</text>
+  <text x="157" y="124" font-size="22" font-weight="bold" fill="#D97706" text-anchor="middle">13.1 PM (~2,000 h)</text>
+  <text x="157" y="148" font-size="10.5" fill="#5B6B73" text-anchor="middle">Incluye boilerplate generado</text>
+  <text x="157" y="164" font-size="10.5" fill="#5B6B73" text-anchor="middle">(flutter create, Android/Linux, YAML)</text>
+  <text x="157" y="180" font-size="10.5" fill="#5B6B73" text-anchor="middle">Lógica propia efectiva: ~2.1 KSLOC</text>
+
+  <!-- Arrow -->
+  <line x1="302" y1="121" x2="338" y2="121" stroke="#1B3B48" stroke-width="2.5"/>
+  <polygon points="335,115 346,121 335,127" fill="#1B3B48"/>
+
+  <!-- Right box: Bottom-Up -->
+  <rect x="350" y="50" width="270" height="142" rx="10" fill="#1B3B48"/>
+  <text x="485" y="74" font-size="13" font-weight="bold" fill="#F59E0B" text-anchor="middle">Estimación Bottom-Up Ágil</text>
+  <text x="485" y="98" font-size="12" fill="#E2E8F0" text-anchor="middle">107 SP (20 issues) · 5 devs × 4.5 sem</text>
+  <text x="485" y="124" font-size="19" font-weight="bold" fill="#10B981" text-anchor="middle">495 h (BAC S/ 18,400)</text>
+  <text x="485" y="148" font-size="10.5" fill="#CBD5E1" text-anchor="middle">99 h/persona (S/ 35/h valorizado)</text>
+  <text x="485" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">+ Infra S/ 275 + Contingencia S/ 800</text>
+  <text x="485" y="180" font-size="10.5" fill="#CBD5E1" text-anchor="middle">Compilación Go &lt;1.2s reduce retrabajo</text>
+
+  <!-- Quality Gates bottom -->
+  <text x="20" y="218" font-size="13" font-weight="bold" fill="#1B3B48">Criterios Cuantitativos de Calidad Verificados:</text>
+  <rect x="20" y="228" width="142" height="36" rx="8" fill="#ECFDF5" stroke="#0E9F6E"/>
+  <text x="91" y="250" font-size="9.5" font-weight="bold" fill="#065F46" text-anchor="middle">0 violaciones Hexag.</text>
+
+  <rect x="172" y="228" width="142" height="36" rx="8" fill="#ECFDF5" stroke="#0E9F6E"/>
+  <text x="243" y="250" font-size="9.5" font-weight="bold" fill="#065F46" text-anchor="middle">Tests Go 1.15s (-race)</text>
+
+  <rect x="324" y="228" width="142" height="36" rx="8" fill="#ECFDF5" stroke="#0E9F6E"/>
+  <text x="395" y="250" font-size="9.5" font-weight="bold" fill="#065F46" text-anchor="middle">0 lints · 0 overflows</text>
+
+  <rect x="476" y="228" width="144" height="36" rx="8" fill="#ECFDF5" stroke="#0E9F6E"/>
+  <text x="548" y="250" font-size="9.5" font-weight="bold" fill="#065F46" text-anchor="middle">&gt;=90% E2E (5/5 Maestro)</text>
+</svg>

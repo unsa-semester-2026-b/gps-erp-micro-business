@@ -3,9 +3,9 @@
 ## 1. Estimación de Esfuerzo y Presupuesto
 
 ### Estimación Ágil + Paramétrica (Story Points y COCOMO II Simplificado)
-- **Tamaño funcional estimado:** 20 ítems de trabajo principal sumando **107 Story Points (SP)** (~4.2 KSLOC efectivos entre Go 1.26, Dart/Flutter, Maestro YAML y Typst).
-- **Modelo COCOMO II (Post-Arquitectura, escala orgánica/semi-acoplada con reutilización):**
-  - `PM = 2.94 × (4.2)^1.10 × EAF(0.92) ≈ 13.1 persona-mes` en proyecto comercial tradicional, comprimido mediante arquitectura hexagonal desacoplada, Go de compilación sub-segundo y código modular en **4.5 semanas con 5 desarrolladores a dedicación parcial universitaria (20 h/semana por integrante)**.
+- **Tamaño funcional estimado:** 20 ítems de trabajo principal sumando **107 Story Points (SP)** (~4.2 KSLOC totales incluyendo boilerplate/generado de `flutter create`, Android/Linux y YAML de Maestro; la lógica propia equivale a ~2.1 KSLOC).
+- **Modelo COCOMO II (Post-Arquitectura, `2.94 × 4.2^1.10 × 0.92`):**
+  - Arroja `13.1 persona-mes` (~2,000 h) como **cota paramétrica superior**; al contrastarla con la estimación ágil *bottom-up* (107 SP) y reutilización hexagonal, se planificaron y ejecutaron **495 horas reales** en **4.5 semanas con 5 desarrolladores (99 h/persona)**.
 
 ### Presupuesto Base de Desarrollo (BAC — Budget at Completion)
 
@@ -19,9 +19,9 @@
 
 ---
 
-## 2. Cronograma Integrado y Ruta Crítica (PERT/CPM)
+## 2. Cronograma Integrado y Ruta Crítica (CPM Determinístico)
 
-La secuencia lógica está modelada con **dependencias nativas `blockedBy` / `blocking` en GitHub** y fecha de corte en GitHub Project #2:
+La secuencia lógica está modelada mediante **CPM determinístico** sobre las **dependencias nativas `blockedBy` / `blocking` en GitHub** y fecha de corte en GitHub Project #2:
 
 - **Cadena Crítica (Holgura = 0 días):**
   `#2-#5 (BDD)` → `#6 (ADR-01)` → `#7 (CORE-01 Dominio)` → `#11 (BAAS-01 Ligo)` → `#18 (BAAS-02 QR Dinámico)` → `#12 (SEC-01 Webhook HMAC)` → `#13 (SEC-02 WebSocket Hub)` → `#17 (QA-01 E2E Maestro)` → `#21 (DOC-01 Cierre)`

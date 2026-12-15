@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="820" height="330" rx="14" fill="#FFFFFF" stroke="#E7DEC8" stroke-width="1.5"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#1B3B48">Arquitectura Hexagonal (Puertos y Adaptadores) — Verificada con arch_test.go</text>
+
+  <!-- Outer Hexagon (Infrastructure / Adapters) -->
+  <polygon points="410,44 548,108 548,228 410,292 272,228 272,108" fill="#FAF1DC" stroke="#D97706" stroke-width="2.5"/>
+  <!-- Middle Hexagon (Application / Use Cases) -->
+  <polygon points="410,74 514,122 514,214 410,262 306,214 306,122" fill="#E6F4F1" stroke="#0E9F6E" stroke-width="2"/>
+  <!-- Inner Hexagon (Pure Domain) -->
+  <polygon points="410,106 476,138 476,198 410,230 344,198 344,138" fill="#1B3B48"/>
+
+  <!-- Domain Text -->
+  <text x="410" y="154" font-size="12" font-weight="bold" fill="#F59E0B" text-anchor="middle">DOMINIO PURO</text>
+  <text x="410" y="170" font-size="9.5" fill="#FFFFFF" text-anchor="middle">Merchant · Sale · Shift</text>
+  <text x="410" y="184" font-size="9.5" fill="#FFFFFF" text-anchor="middle">Product · Fiado · RUS 80%</text>
+  <text x="410" y="199" font-size="9" fill="#A9C3CE" text-anchor="middle">0 deps externas</text>
+
+  <!-- Application Ring Labels -->
+  <text x="410" y="100" font-size="8.5" font-weight="bold" fill="#065F46" text-anchor="middle">CASOS DE USO</text>
+  <text x="410" y="244" font-size="8.5" font-weight="bold" fill="#065F46" text-anchor="middle">PUERTOS (Interfaces)</text>
+
+  <!-- Left Driving Adapters -->
+  <rect x="20" y="66" width="212" height="58" rx="10" fill="#1B3B48"/>
+  <text x="126" y="88" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">App Móvil Flutter 3.50</text>
+  <text x="126" y="105" font-size="10" fill="#CBD5E1" text-anchor="middle">Numpad POS · RBAC · Cola Offline</text>
+  <line x1="232" y1="95" x2="286" y2="115" stroke="#1B3B48" stroke-width="2"/>
+
+  <rect x="20" y="142" width="212" height="58" rx="10" fill="#FAF1DC" stroke="#1B3B48" stroke-width="1.5"/>
+  <text x="126" y="164" font-size="12" font-weight="bold" fill="#1B3B48" text-anchor="middle">HTTP REST + RBAC (Go)</text>
+  <text x="126" y="181" font-size="10" fill="#5B6B73" text-anchor="middle">/api/v1/* · JWT · 403 Operador</text>
+  <line x1="232" y1="171" x2="272" y2="171" stroke="#1B3B48" stroke-width="2"/>
+
+  <rect x="20" y="218" width="212" height="58" rx="10" fill="#ECFDF5" stroke="#0E9F6E" stroke-width="1.5"/>
+  <text x="126" y="240" font-size="12" font-weight="bold" fill="#065F46" text-anchor="middle">QA Automatizado &amp; E2E</text>
+  <text x="126" y="257" font-size="10" fill="#065F46" text-anchor="middle">arch_test · integration_test · Maestro</text>
+  <line x1="232" y1="247" x2="286" y2="220" stroke="#0E9F6E" stroke-width="2"/>
+
+  <!-- Right Driven Adapters -->
+  <rect x="588" y="66" width="212" height="58" rx="10" fill="#0E9F6E"/>
+  <text x="694" y="88" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Ligo Connect EEDE (BaaS)</text>
+  <text x="694" y="105" font-size="10" fill="#D1FAE5" text-anchor="middle">CCI Segregado · QR Dinámico BCRP</text>
+  <line x1="588" y1="95" x2="534" y2="115" stroke="#0E9F6E" stroke-width="2"/>
+
+  <rect x="588" y="142" width="212" height="58" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="694" y="164" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">Webhook HMAC + WebSocket</text>
+  <text x="694" y="181" font-size="10" fill="#7F1D1D" text-anchor="middle">Anti-Yapazo 401 · Push Verde &lt;100ms</text>
+  <line x1="588" y1="171" x2="548" y2="171" stroke="#DC2626" stroke-width="2"/>
+
+  <rect x="588" y="218" width="212" height="58" rx="10" fill="#FAF1DC" stroke="#D97706" stroke-width="1.5"/>
+  <text x="694" y="240" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle">Persistencia SQLite Embebida</text>
+  <text x="694" y="257" font-size="10" fill="#92400E" text-anchor="middle">modernc.org/sqlite + LocalStore</text>
+  <line x1="588" y1="247" x2="534" y2="220" stroke="#D97706" stroke-width="2"/>
+
+  <text x="410" y="316" font-size="10.5" fill="#5B6B73" text-anchor="middle">Dependencias siempre hacia adentro: Infraestructura → Aplicación → Dominio (0 acoplamientos inversos).</text>
+</svg>

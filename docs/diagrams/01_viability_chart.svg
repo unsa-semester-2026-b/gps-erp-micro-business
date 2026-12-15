@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="640" height="310" rx="14" fill="#FFFFFF" stroke="#E7DEC8" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="14" font-weight="bold" fill="#1B3B48">Costo Mensual (Venta S/ 500/día = S/ 15,000/mes)</text>
+
+  <!-- Bar 1: POS 3.9% -->
+  <text x="24" y="72" font-size="13" font-weight="bold" fill="#1B3B48">POS Tradicional (3.90%)</text>
+  <text x="530" y="72" font-size="13" font-weight="bold" fill="#DC2626">S/ 585.00</text>
+  <rect x="24" y="82" width="592" height="22" rx="6" fill="#FAF1DC"/>
+  <rect x="24" y="82" width="520" height="22" rx="6" fill="#DC2626"/>
+
+  <!-- Bar 2: P2M 2.95% -->
+  <text x="24" y="130" font-size="13" font-weight="bold" fill="#1B3B48">Billetera Comercial P2M (2.95%)</text>
+  <text x="530" y="130" font-size="13" font-weight="bold" fill="#D97706">S/ 442.50</text>
+  <rect x="24" y="140" width="592" height="22" rx="6" fill="#FAF1DC"/>
+  <rect x="24" y="140" width="394" height="22" rx="6" fill="#D97706"/>
+
+  <!-- Bar 3: Micro-ERP S/ 20 -->
+  <text x="24" y="188" font-size="13" font-weight="bold" fill="#0E9F6E">Micro-ERP Propuesto (Tarifa Plana)</text>
+  <text x="530" y="188" font-size="13" font-weight="bold" fill="#0E9F6E">S/ 20.00</text>
+  <rect x="24" y="198" width="592" height="22" rx="6" fill="#FAF1DC"/>
+  <rect x="24" y="198" width="24" height="22" rx="6" fill="#0E9F6E"/>
+
+  <!-- KPI Cards Bottom -->
+  <rect x="24" y="236" width="184" height="56" rx="10" fill="#1B3B48"/>
+  <text x="116" y="259" font-size="11" fill="#A9C3CE" text-anchor="middle">PUNTO DE EQUILIBRIO</text>
+  <text x="116" y="280" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">189 puestos (Mes 4)</text>
+
+  <rect x="228" y="236" width="184" height="56" rx="10" fill="#0E9F6E"/>
+  <text x="320" y="259" font-size="11" fill="#D1FAE5" text-anchor="middle">VAN PROYECTADO (12m)</text>
+  <text x="320" y="280" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+S/ 16,420.00</text>
+
+  <rect x="432" y="236" width="184" height="56" rx="10" fill="#D97706"/>
+  <text x="524" y="259" font-size="11" fill="#FEF3C7" text-anchor="middle">TIR ANUALIZADA</text>
+  <text x="524" y="280" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">48.6% (&gt; COK 15%)</text>
+</svg>
