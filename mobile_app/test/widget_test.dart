@@ -221,4 +221,24 @@ void main() {
     await vm.toggleOffline(false);
     expect(vm.outbox.length, 0);
   });
+
+  testWidgets('Onboarding KYC renders without overflow on narrow screens',
+      (tester) async {
+    tester.view.physicalSize = const Size(340, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final vm = AppViewModel(
+      api: _FakeApiClient(),
+      storage: LocalStorageService(),
+      ws: _FakeWsService(),
+    );
+    await tester.pumpWidget(MicroErpApp(vm: vm));
+
+    await tester.tap(find.byKey(const ValueKey('mode_kyc_tab')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('kyc_rus_dropdown')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

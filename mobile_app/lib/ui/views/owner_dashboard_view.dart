@@ -91,11 +91,14 @@ class OwnerDashboardView extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Guardián Tributario Nuevo RUS (Cat. ${rus.category})',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 15),
+                Expanded(
+                  child: Text(
+                    'Guardián Tributario Nuevo RUS (Cat. ${rus.category})',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   '${rus.usagePercent.toStringAsFixed(1)}%',
                   key: const ValueKey('rus_percent_text'),

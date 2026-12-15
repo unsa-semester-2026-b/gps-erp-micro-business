@@ -193,6 +193,14 @@ class ApiClient {
     _decodeResponse(resp);
   }
 
+  Future<void> resetDemoSandbox() async {
+    final resp = await _client.post(
+      Uri.parse('$baseUrl/api/v1/sandbox/reset'),
+      headers: _headers(),
+    );
+    _decodeResponse(resp);
+  }
+
   Future<ShiftRecord?> getCurrentShift() async {
     final resp = await _client.get(
       Uri.parse('$baseUrl/api/v1/shifts/current'),

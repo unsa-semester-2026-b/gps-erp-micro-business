@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
@@ -21,6 +22,7 @@ type Server struct {
 	tokens      domain.TokenService
 	verifier    domain.WebhookVerifier
 	hub         *ws.Hub
+	resetFn     func(context.Context) error
 }
 
 func NewServer(
@@ -31,7 +33,12 @@ func NewServer(
 	tokens domain.TokenService,
 	verifier domain.WebhookVerifier,
 	hub *ws.Hub,
+	resetFn ...func(context.Context) error,
 ) http.Handler {
+	var rf func(context.Context) error
+	if len(resetFn) > 0 {
+		rf = resetFn[0]
+	}
 	s := &Server{
 		authUC:      authUC,
 		posUC:       posUC,
@@ -40,6 +47,7 @@ func NewServer(
 		tokens:      tokens,
 		verifier:    verifier,
 		hub:         hub,
+		resetFn:     rf,
 	}
 
 	mux := http.NewServeMux()
@@ -73,6 +81,17 @@ func NewServer(
 	mux.HandleFunc("POST /api/v1/webhooks/ligo", s.handleLigoWebhook)
 	mux.HandleFunc("POST /api/v1/sandbox/ligo/simulate-pay", s.withAuth(s.handleSimulatePay))
 	mux.HandleFunc("POST /api/v1/sandbox/ligo/simulate-fraud", s.withAuth(s.handleSimulateFraud))
+	mux.HandleFunc("POST /api/v1/sandbox/reset", func(w http.ResponseWriter, r *http.Request) {
+		if s.resetFn == nil {
+			writeError(w, domain.ErrNotFound)
+			return
+		}
+		if err := s.resetFn(r.Context()); err != nil {
+			writeError(w, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]bool{"reset": true})
+	})
 
 	mux.HandleFunc("GET /api/v1/treasury", s.withAuth(s.handleTreasury))
 	mux.HandleFunc("POST /api/v1/treasury/payout", s.withAuth(s.handlePayOut))

@@ -85,6 +85,25 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<bool> resetDemoData() async {
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await api.resetDemoSandbox();
+      outbox = [];
+      await storage.saveOutbox([]);
+      infoMessage = 'Datos demo reiniciados a estado inicial limpio.';
+      return true;
+    } catch (e) {
+      errorMessage = e.toString();
+      return false;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<bool> login(String username, String password) async {
     isLoading = true;
     errorMessage = null;

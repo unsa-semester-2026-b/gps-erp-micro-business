@@ -50,18 +50,33 @@ func BuildContainer(dbPath, jwtSecret, hmacSecret string) (*Container, error) {
 	invFiadosUC := application.NewInventoryFiadosUseCase(products, customers, audits)
 	shiftRusUC := application.NewShiftTreasuryRUSUseCase(merchants, shifts, sales, audits, ligoSvc, authSvc, posUC)
 
-	handler := httpapi.NewServer(authUC, posUC, invFiadosUC, shiftRusUC, authSvc, ligoSvc, hub)
-
-	return &Container{
+	c := &Container{
 		DB:          db,
-		Handler:     handler,
 		Store:       store,
 		AuthUC:      authUC,
 		POSUC:       posUC,
 		InvFiadosUC: invFiadosUC,
 		ShiftRusUC:  shiftRusUC,
 		LigoClient:  ligoSvc,
-	}, nil
+	}
+	c.Handler = httpapi.NewServer(authUC, posUC, invFiadosUC, shiftRusUC, authSvc, ligoSvc, hub, func(ctx context.Context) error {
+		return ResetDemoData(ctx, c)
+	})
+	return c, nil
+}
+
+// ResetDemoData wipes sandbox tables and re-seeds clean initial demo state.
+func ResetDemoData(ctx context.Context, c *Container) error {
+	tables := []string{
+		"sale_items", "sales", "shifts", "audit_events",
+		"payouts", "customers", "products", "users", "merchants",
+	}
+	for _, t := range tables {
+		if _, err := c.DB.ExecContext(ctx, "DELETE FROM "+t); err != nil {
+			return err
+		}
+	}
+	return SeedDemoData(ctx, c)
 }
 
 // SeedDemoData populates a realistic Peruvian micro-commerce store if empty.

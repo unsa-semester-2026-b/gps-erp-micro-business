@@ -77,6 +77,20 @@ class _AuthViewState extends State<AuthView> {
                 ),
               ),
               const SizedBox(height: 10),
+              if (vm.infoMessage != null)
+                Container(
+                  key: const ValueKey('auth_info_banner'),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD1FAE5),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    vm.infoMessage!,
+                    style: const TextStyle(color: Color(0xFF065F46)),
+                  ),
+                ),
               if (vm.errorMessage != null)
                 Container(
                   key: const ValueKey('auth_error_banner'),
@@ -187,6 +201,13 @@ class _AuthViewState extends State<AuthView> {
               label: const Text('Entrar como Titular (titular)'),
               onPressed: vm.isLoading ? null : () => vm.login('titular', '1234'),
             ),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              key: const ValueKey('reset_demo_btn'),
+              icon: const Icon(Icons.restart_alt),
+              label: const Text('Reiniciar Datos Demo (Idempotente)'),
+              onPressed: vm.isLoading ? null : vm.resetDemoData,
+            ),
           ],
         ),
       ),
@@ -254,15 +275,26 @@ class _AuthViewState extends State<AuthView> {
             DropdownButtonFormField<int>(
               key: const ValueKey('kyc_rus_dropdown'),
               initialValue: _rusCat,
+              isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Categoría Nuevo RUS',
                 border: OutlineInputBorder(),
               ),
               items: const [
                 DropdownMenuItem(
-                    value: 1, child: Text('Categoría 1 (hasta S/ 5,000/mes)')),
+                  value: 1,
+                  child: Text(
+                    'Cat. 1 (hasta S/ 5,000/mes)',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 DropdownMenuItem(
-                    value: 2, child: Text('Categoría 2 (hasta S/ 8,000/mes)')),
+                  value: 2,
+                  child: Text(
+                    'Cat. 2 (hasta S/ 8,000/mes)',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
               onChanged: (v) => setState(() => _rusCat = v ?? 1),
             ),

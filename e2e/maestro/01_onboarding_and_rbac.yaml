@@ -3,6 +3,14 @@ appId: pe.edu.unsa.gps.microerp_pos
 - launchApp:
     clearState: true
 - assertVisible: "Micro-ERP FinTech POS"
+- scrollUntilVisible:
+    element: "Reiniciar Datos Demo (Idempotente)"
+    direction: DOWN
+- tapOn: "Reiniciar Datos Demo (Idempotente)"
+- assertVisible: "(?s).*Datos demo reiniciados.*"
+- scrollUntilVisible:
+    element: "Onboarding KYC"
+    direction: UP
 - tapOn: "Onboarding KYC"
 - assertVisible: "(?s).*Registro Titular & Cuenta EEDE Ligo \\(SBS\\).*"
 - scrollUntilVisible:

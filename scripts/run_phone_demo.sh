@@ -6,13 +6,14 @@ export PATH="/home/alvaro9rqc/develop/flutter/bin:$PATH"
 
 PORT="${PORT:-8080}"
 DB_PATH="${DB_PATH:-/tmp/microerp_phone_demo.db}"
-RESET_DB="${RESET_DB:-0}"
+RESET_DB="${RESET_DB:-1}"
 NO_MIRROR=0
 DEVICE_ID="${DEVICE_ID:-}"
 
 for arg in "$@"; do
   case "$arg" in
     --reset-db) RESET_DB=1 ;;
+    --keep-db) RESET_DB=0 ;;
     --no-mirror) NO_MIRROR=1 ;;
     *) DEVICE_ID="$arg" ;;
   esac

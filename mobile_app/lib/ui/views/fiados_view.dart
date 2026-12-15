@@ -17,10 +17,12 @@ class FiadosView extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Cuentas Corrientes (${vm.customers.length})',
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  'Cuentas Corrientes (${vm.customers.length})',
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.bold),
+                ),
               ),
               ElevatedButton.icon(
                 key: const ValueKey('add_customer_btn'),

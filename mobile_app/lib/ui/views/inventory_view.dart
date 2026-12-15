@@ -32,10 +32,12 @@ class InventoryView extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Productos (${vm.products.length})',
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  'Productos (${vm.products.length})',
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.bold),
+                ),
               ),
               ElevatedButton.icon(
                 key: const ValueKey('add_product_btn'),
