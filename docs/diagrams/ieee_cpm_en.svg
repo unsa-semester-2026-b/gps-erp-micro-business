@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" font-family="Liberation Sans, Arial, sans-serif">
+  <rect width="820" height="250" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="18" y="24" font-size="13" font-weight="bold" fill="#0F172A">Deterministic Critical Path Graph (GitHub Native blockedBy Dependencies)</text>
+
+  <rect x="520" y="12" width="12" height="12" rx="2" fill="#B91C1C"/>
+  <text x="537" y="22" font-size="10.5" fill="#1E293B">Critical Path (Slack = 0 d)</text>
+  <rect x="682" y="12" width="12" height="12" rx="2" fill="#1E3A5F"/>
+  <text x="699" y="22" font-size="10.5" fill="#1E293B">Parallel (1–3 d)</text>
+
+  <!-- Critical Path Row y=46..96 -->
+  <rect x="18" y="48" width="76" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="56" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#2–#5</text>
+  <text x="56" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">BDD Specs</text>
+
+  <line x1="94" y1="70" x2="112" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="109,66 116,70 109,74" fill="#B91C1C"/>
+
+  <rect x="116" y="48" width="72" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="152" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#6</text>
+  <text x="152" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">ADR-01</text>
+
+  <line x1="188" y1="70" x2="206" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="203,66 210,70 203,74" fill="#B91C1C"/>
+
+  <rect x="210" y="48" width="76" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="248" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#7</text>
+  <text x="248" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">Domain Core</text>
+
+  <line x1="286" y1="70" x2="304" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="301,66 308,70 301,74" fill="#B91C1C"/>
+
+  <rect x="308" y="48" width="76" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="346" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#11</text>
+  <text x="346" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">Ligo BaaS</text>
+
+  <line x1="384" y1="70" x2="402" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="399,66 406,70 399,74" fill="#B91C1C"/>
+
+  <rect x="406" y="48" width="76" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="444" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#18</text>
+  <text x="444" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">Dynamic QR</text>
+
+  <line x1="482" y1="70" x2="500" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="497,66 504,70 497,74" fill="#B91C1C"/>
+
+  <rect x="504" y="48" width="84" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="546" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#12 → #13</text>
+  <text x="546" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">HMAC + WS</text>
+
+  <line x1="588" y1="70" x2="606" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="603,66 610,70 603,74" fill="#B91C1C"/>
+
+  <rect x="610" y="48" width="84" height="44" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+  <text x="652" y="66" font-size="10.5" font-weight="bold" fill="#7F1D1D" text-anchor="middle">#17</text>
+  <text x="652" y="81" font-size="9.5" fill="#991B1B" text-anchor="middle">Maestro QA</text>
+
+  <line x1="694" y1="70" x2="712" y2="70" stroke="#B91C1C" stroke-width="1.8"/>
+  <polygon points="709,66 716,70 709,74" fill="#B91C1C"/>
+
+  <rect x="716" y="48" width="86" height="44" rx="6" fill="#0F766E"/>
+  <text x="759" y="66" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">#21</text>
+  <text x="759" y="81" font-size="9.5" fill="#CCFBF1" text-anchor="middle">Close Dec 14</text>
+
+  <!-- Parallel Branch 1 -->
+  <polyline points="248,92 248,136 294,136" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polygon points="291,132 298,136 291,140" fill="#1E3A5F"/>
+
+  <rect x="298" y="114" width="144" height="42" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="370" y="131" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">#8, #9, #10 (Use Cases)</text>
+  <text x="370" y="146" font-size="9" fill="#475569" text-anchor="middle">Shift · Stock · Credit Ledger</text>
+
+  <line x1="442" y1="135" x2="466" y2="135" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polygon points="463,131 470,135 463,139" fill="#1E3A5F"/>
+
+  <rect x="470" y="114" width="140" height="42" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="540" y="131" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">#14, #19, #20</text>
+  <text x="540" y="146" font-size="9" fill="#475569" text-anchor="middle">POS · RBAC · RUS 80% Alert</text>
+
+  <!-- Parallel Branch 2 -->
+  <polyline points="152,92 152,190 294,190" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polygon points="291,186 298,190 291,194" fill="#1E3A5F"/>
+
+  <rect x="298" y="170" width="166" height="40" rx="6" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="381" y="186" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">#15 → #16 (Offline-First)</text>
+  <text x="381" y="201" font-size="9" fill="#475569" text-anchor="middle">LocalStore + Idempotent Sync</text>
+
+  <!-- Merge into #17 -->
+  <line x1="610" y1="135" x2="652" y2="135" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polyline points="464,190 652,190 652,97" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <polygon points="648,100 652,93 656,100" fill="#1E3A5F"/>
+
+  <text x="18" y="236" font-size="10" fill="#475569">Note: No 3-point PERT (O/M/P) estimates were used; scheduling reflects deterministic CPM over Issue dependencies (#2–#21).</text>
+</svg>
